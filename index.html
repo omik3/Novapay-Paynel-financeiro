@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="NovaPay - painel de controle financeiro pessoal">
+  <title>NovaPay | Painel financeiro</title>
+
+  <!-- Tailwind CSS via CDN: permite visualizar o projeto sem etapa de compilação. -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen bg-slate-100 text-slate-900">
+  <div class="app-shell min-h-screen">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="NovaPay início">Nova<span>pay</span></a>
+
+      <nav class="side-nav" aria-label="Menu principal">
+        <a class="nav-link active" href="#"><span class="nav-icon">⌂</span><span>Início</span></a>
+        <a class="nav-link" href="#"><span class="nav-icon">♙</span><span>Minha área</span></a>
+        <a class="nav-link" href="#"><span class="nav-icon">$</span><span>Orçamento</span></a>
+        <a class="nav-link" href="#"><span class="nav-icon">⇄</span><span>Transferências</span></a>
+        <a class="nav-link" href="#"><span class="nav-icon">▣</span><span>Contas</span></a>
+        <a class="nav-link" href="#"><span class="nav-icon">⚙</span><span>Configurações</span></a>
+      </nav>
+
+      <a class="nav-link logout" href="#"><span class="nav-icon">↪</span><span>Sair</span></a>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="search-wrap">
+          <span aria-hidden="true">⌕</span>
+          <input type="search" placeholder="Buscar..." aria-label="Buscar">
+        </div>
+        <div class="top-actions">
+          <button class="notification" aria-label="Notificações">♧<i></i></button>
+          <div class="profile">
+            <div class="avatar">M</div>
+            <span class="profile-name">Miguel</span>
+            <span class="chevron">⌄</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="dashboard-content">
+        <div class="welcome-row">
+          <div>
+            <p class="eyebrow">PAINEL FINANCEIRO</p>
+            <h1>Olá,<br class="mobile-break"> Miguel!</h1>
+            <p class="subtitle">Aqui está o resumo das suas despesas.</p>
+          </div>
+          <div class="date-pill"><span class="calendar-icon">▦</span><span>Sábado, 10 de outubro de 2026</span></div>
+        </div>
+
+        <section class="summary-grid" aria-label="Resumo financeiro">
+          <article class="summary-card">
+            <p class="card-label">Gasto mensal</p>
+            <strong class="money">R$ 1.842,50</strong>
+            <p class="trend"><span>↓</span> 12% <small>desde o mês passado</small></p>
+          </article>
+          <article class="summary-card">
+            <p class="card-label">Gastos hoje</p>
+            <strong class="money">R$ 87,90</strong>
+            <p class="trend"><span>↓</span> 2% <small>desde o mês passado</small></p>
+          </article>
+          <article class="summary-card category-card">
+            <p class="card-label">Maior categoria</p>
+            <strong class="category-name">Alimentação</strong>
+            <div class="food-illustration" aria-hidden="true">🥗</div>
+          </article>
+          <article class="summary-card balance-card">
+            <div class="balance-heading"><span>💰</span><p class="card-label">Restante</p><span>💰</span></div>
+            <strong class="balance-value">R$ 657,60</strong>
+            <p class="balance-caption">Disponível neste mês</p>
+          </article>
+        </section>
+
+        <section class="details-grid">
+          <article class="panel chart-panel">
+            <div class="panel-heading">
+              <div><h2>Gastos dos últimos 7 dias</h2><p>Visão geral das despesas</p></div>
+              <span class="panel-dots">•••</span>
+            </div>
+            <div class="chart-area">
+              <div class="y-labels"><span>5K</span><span>4K</span><span>3K</span><span>2K</span><span>1K</span><span>0</span></div>
+              <div class="chart">
+                <div class="grid-lines"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+                <svg viewBox="0 0 620 220" role="img" aria-label="Gráfico de gastos com variação ao longo de sete dias" preserveAspectRatio="none">
+                  <defs>
+                    <linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1">
+                      <stop offset="0%" stop-color="#65a9e8" stop-opacity=".28"/>
+                      <stop offset="100%" stop-color="#65a9e8" stop-opacity="0"/>
+                    </linearGradient>
+                  </defs>
+                  <path d="M0 174 L78 151 L150 164 L225 132 L300 125 L375 80 L450 96 L525 45 L620 58 L620 220 L0 220Z" fill="url(#areaFill)"/>
+                  <polyline points="0,174 78,151 150,164 225,132 300,125 375,80 450,96 525,45 620,58" fill="none" stroke="#4f8fce" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="525" cy="45" r="5" fill="#fff" stroke="#4f8fce" stroke-width="3"/>
+                </svg>
+                <span class="chart-tooltip">R$ 1.842,50</span>
+                <div class="x-labels"><span>08/10</span><span>09/10</span><span>10/10</span><span>11/10</span><span>12/10</span><span>13/10</span><span>14/10</span></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel expenses-panel">
+            <div class="panel-heading expenses-heading">
+              <div><h2>Últimos gastos</h2><p>Suas movimentações recentes</p></div>
+              <a href="#">Ver todas <span>→</span></a>
+            </div>
+            <div class="expense-list">
+              <div class="expense-item">
+                <div class="expense-icon restaurant">🍽</div>
+                <div class="expense-info"><strong>Restaurante</strong><span>Restaurante x-galinha food</span></div>
+                <div class="expense-value"><strong>R$ 45,90</strong><span>Hoje, 18:40</span></div>
+              </div>
+              <div class="expense-item">
+                <div class="expense-icon transport">🚙</div>
+                <div class="expense-info"><strong>Transporte</strong><span>Recarga de bilhete único</span></div>
+                <div class="expense-value"><strong>R$ 18,00</strong><span>Hoje, 11:20</span></div>
+              </div>
+              <div class="expense-item">
+                <div class="expense-icon entertainment">▣</div>
+                <div class="expense-info"><strong>Entretenimento</strong><span>Pagamento automático Netflix</span></div>
+                <div class="expense-value"><strong>R$ 24,00</strong><span>Hoje, 11:20</span></div>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <footer class="footer-note">NovaPay © 2026 <span>Seu dinheiro, no seu controle.</span></footer>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
